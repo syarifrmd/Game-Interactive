@@ -1,0 +1,769 @@
+﻿<!doctype html><html lang="id" class="h-full">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teks Narasi - Kata Penghubung</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&amp;family=Nunito:wght@400;600;700;800;900&amp;family=Patrick+Hand&amp;display=swap" rel="stylesheet">
+<style>    * { box-sizing: border-box; margin: 0; padding: 0; }    html, body { height: 100%; width: 100%; overflow: hidden; }    .page { display: none; width: 100%; height: 100%; position: absolute; top: 0; left: 0; }    .page.active { display: flex; }    /* Nature background */    .nature-bg {      background: linear-gradient(180deg, #87CEEB 0%, #98E4C9 40%, #4CAF50 60%, #2E7D32 100%);      position: relative;      overflow: hidden;    }    /* Animated clouds */    .cloud {      position: absolute;      background: white;      border-radius: 50%;      opacity: 0.85;      animation: floatCloud 20s linear infinite;    }    .cloud::before, .cloud::after {      content: '';      background: white;      border-radius: 50%;      position: absolute;    }    .cloud1 { width: 80px; height: 35px; top: 5%; left: -100px; animation-duration: 25s; }    .cloud1::before { width: 45px; height: 45px; top: -20px; left: 12px; }    .cloud1::after { width: 55px; height: 40px; top: -15px; left: 35px; }    .cloud2 { width: 60px; height: 28px; top: 12%; left: -80px; animation-duration: 30s; animation-delay: 5s; }    .cloud2::before { width: 35px; height: 35px; top: -18px; left: 10px; }    .cloud2::after { width: 40px; height: 30px; top: -12px; left: 28px; }    .cloud3 { width: 70px; height: 30px; top: 8%; left: -90px; animation-duration: 22s; animation-delay: 10s; }    .cloud3::before { width: 40px; height: 40px; top: -18px; left: 14px; }    .cloud3::after { width: 48px; height: 35px; top: -14px; left: 32px; }    @keyframes floatCloud {      from { transform: translateX(0); }      to { transform: translateX(calc(100vw + 200px)); }    }    /* Chalkboard */    .chalkboard {      background: #2a5a2a;      border: 14px solid #8B5E3C;      border-radius: 8px;      box-shadow: inset 0 0 40px rgba(0,0,0,0.4), 6px 6px 20px rgba(0,0,0,0.5), inset 0 0 80px rgba(0,0,0,0.15);      position: relative;    }    .chalkboard::before {      content: '';      position: absolute;      bottom: -28px;      left: 30%;      right: 30%;      height: 8px;      background: #D4A055;      border-radius: 0 0 4px 4px;      box-shadow: 0 3px 6px rgba(0,0,0,0.3);    }    .chalk-text {      color: #f0f0e8;      text-shadow: 1px 1px 3px rgba(0,0,0,0.3), 0 0 8px rgba(255,255,255,0.1);      font-family: 'Patrick Hand', cursive;    }    /* Trees */    .tree-left, .tree-right {      position: absolute;      bottom: 0;      z-index: 2;    }    .tree-left { left: -10px; }    .tree-right { right: -10px; }    /* Grass */    .grass {      position: absolute;      bottom: 0;      left: 0;      right: 0;      height: 18%;      background: linear-gradient(180deg, #4CAF50 0%, #2E7D32 50%, #1B5E20 100%);      z-index: 1;    }    .grass::before {      content: '';      position: absolute;      top: -12px;      left: 0;      right: 0;      height: 25px;      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20'%3E%3Cpath d='M0 20 Q5 5 10 20 Q15 2 20 20 Q25 8 30 20 Q35 3 40 20 Q45 7 50 20 Q55 4 60 20 Q65 9 70 20 Q75 2 80 20 Q85 6 90 20 Q95 3 100 20' fill='%234CAF50'/%3E%3C/svg%3E") repeat-x;      background-size: 100px 25px;    }    /* Flowers */    .flower {      position: absolute;      z-index: 3;      animation: sway 3s ease-in-out infinite;    }    @keyframes sway {      0%, 100% { transform: rotate(-3deg); }      50% { transform: rotate(3deg); }    }    /* Butterflies */    .butterfly {      position: absolute;      z-index: 10;      animation: fly 8s ease-in-out infinite;      font-size: 22px;    }    @keyframes fly {      0% { transform: translate(0, 0) rotate(0deg); }      25% { transform: translate(30px, -20px) rotate(10deg); }      50% { transform: translate(60px, 5px) rotate(-5deg); }      75% { transform: translate(20px, -15px) rotate(8deg); }      100% { transform: translate(0, 0) rotate(0deg); }    }    /* Sun */    .sun {      position: absolute;      top: 6%;      right: 8%;      width: 65px;      height: 65px;      background: radial-gradient(circle, #FFD700, #FFA000);      border-radius: 50%;      box-shadow: 0 0 40px #FFD700, 0 0 80px rgba(255,215,0,0.4);      z-index: 1;      animation: pulse-sun 4s ease-in-out infinite;    }    @keyframes pulse-sun {      0%, 100% { box-shadow: 0 0 40px #FFD700, 0 0 80px rgba(255,215,0,0.4); }      50% { box-shadow: 0 0 60px #FFD700, 0 0 110px rgba(255,215,0,0.5); }    }    /* Start button */    .btn-start {      background: linear-gradient(135deg, #FF6F00, #FF8F00, #FFA000);      color: white;      font-family: 'Bubblegum Sans', cursive;      font-size: 32px;      padding: 20px 68px;      border: none;      border-radius: 50px;      cursor: pointer;      box-shadow: 0 8px 0 #E65100, 0 12px 28px rgba(0,0,0,0.3);      transition: all 0.15s;      position: relative;      z-index: 20;      letter-spacing: 1.5px;    }    .btn-start:hover {      transform: translateY(-2px);      box-shadow: 0 8px 0 #E65100, 0 12px 25px rgba(0,0,0,0.35);    }    .btn-start:active {      transform: translateY(4px);      box-shadow: 0 2px 0 #E65100, 0 3px 10px rgba(0,0,0,0.3);    }    /* Hamburger menu */    .hamburger-btn {      position: absolute;      top: 14px;      left: 14px;      z-index: 30;      background: rgba(255,255,255,0.25);      backdrop-filter: blur(6px);      border: 2px solid rgba(255,255,255,0.5);      border-radius: 10px;      width: 44px;      height: 44px;      cursor: pointer;      display: flex;      flex-direction: column;      align-items: center;      justify-content: center;      gap: 5px;      transition: all 0.2s;    }    .hamburger-btn:hover { background: rgba(255,255,255,0.4); }    .hamburger-btn span {      display: block;      width: 22px;      height: 3px;      background: #fff;      border-radius: 2px;    }    /* Back button */    .back-btn {      background: #FFEB3B;      border: 3px solid #FBC02D;      border-radius: 12px;      width: 64px;      height: 64px;      display: flex;      align-items: center;      justify-content: center;      cursor: pointer;      box-shadow: 0 5px 18px rgba(255,235,59,0.5), 0 0 30px rgba(255,235,59,0.3);      transition: all 0.2s;    }    .back-btn:hover {      transform: scale(1.12);      box-shadow: 0 7px 24px rgba(255,235,59,0.6), 0 0 40px rgba(255,235,59,0.4);    }    .back-btn svg { color: #7B1FA2; width: 32px; height: 32px; }    /* Wooden sign */    .wooden-sign {      background: linear-gradient(180deg, #A0522D, #8B4513, #A0522D);      border: 4px solid #6B3410;      border-radius: 10px;      padding: 12px 36px;      position: relative;      box-shadow: 0 6px 15px rgba(0,0,0,0.35);    }    .wooden-sign::before {      content: '';      position: absolute;      top: -10px;      left: -8px;      font-size: 24px;      transform: rotate(-30deg);    }    .wooden-sign::after {      content: '';      position: absolute;      top: -8px;      right: -10px;      font-size: 22px;      transform: rotate(20deg);    }    /* Popup cards */    .popup-card {      background: rgba(255,255,255,0.95);      border-radius: 22px;      padding: 28px 36px;      cursor: pointer;      box-shadow: 0 8px 32px rgba(0,0,0,0.15);      transition: all 0.25s;      border: 3px solid transparent;      min-width: 220px;      text-align: center;    }    .popup-card:hover {      transform: translateY(-6px) scale(1.05);      box-shadow: 0 14px 42px rgba(0,0,0,0.2);      border-color: #66BB6A;    }    /* Royal paper */    .royal-paper {      background: linear-gradient(135deg, #FFF8E1, #FFECB3, #FFF3E0);      border: 3px solid #C49A6C;      border-radius: 6px;      padding: 28px;      position: relative;      box-shadow: inset 0 0 30px rgba(139,90,43,0.1), 4px 4px 15px rgba(0,0,0,0.2);      max-width: 650px;      width: 90%;    }    .royal-paper::before, .royal-paper::after {      content: '';      position: absolute;      width: 30px;      height: 30px;      border: 2px solid #C49A6C;    }    .royal-paper::before { top: 8px; left: 8px; border-right: none; border-bottom: none; }    .royal-paper::after { bottom: 8px; right: 8px; border-left: none; border-top: none; }    /* Login form */    .login-overlay {      position: absolute;      inset: 0;      background: rgba(0,0,0,0.5);      backdrop-filter: blur(4px);      z-index: 40;      display: none;      align-items: center;      justify-content: center;    }    .login-overlay.show { display: flex; }    .login-box {      background: white;      border-radius: 20px;      padding: 30px;      width: 90%;      max-width: 360px;      box-shadow: 0 15px 50px rgba(0,0,0,0.3);      animation: popIn 0.3s ease-out;    }    @keyframes popIn {      from { transform: scale(0.8); opacity: 0; }      to { transform: scale(1); opacity: 1; }    }    .login-box input {      width: 100%;      padding: 10px 14px;      border: 2px solid #ddd;      border-radius: 10px;      font-family: 'Nunito', sans-serif;      font-size: 14px;      outline: none;      transition: border-color 0.2s;    }    .login-box input:focus { border-color: #66BB6A; }    /* Play button */    .play-btn {      width: 76px;      height: 76px;      background: linear-gradient(135deg, #4CAF50, #2E7D32);      border-radius: 50%;      display: flex;      align-items: center;      justify-content: center;      cursor: pointer;      box-shadow: 0 6px 20px rgba(76,175,80,0.4);      transition: all 0.2s;      border: 4px solid #fff;    }    .play-btn:hover { transform: scale(1.15); box-shadow: 0 8px 30px rgba(76,175,80,0.5); }    .play-btn.disabled { opacity: 0.4; pointer-events: none; }    /* Page transitions */    .page { animation: fadeIn 0.4s ease-out; }    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }    /* Dev card */    .dev-card {      background: rgba(255,255,255,0.95);      border-radius: 18px;      padding: 28px;      box-shadow: 0 8px 30px rgba(0,0,0,0.2);      max-width: 520px;      width: 92%;    }    .dev-photo {      width: 110px;      height: 130px;      background: linear-gradient(135deg, #e0e0e0, #bdbdbd);      border-radius: 12px;      flex-shrink: 0;      display: flex;      align-items: center;      justify-content: center;      overflow: hidden;      border: 3px solid #8B5E3C;    }    .dev-photo img { width: 100%; height: 100%; object-fit: cover; }    /* Birds */    .bird {      position: absolute;      z-index: 5;      animation: birdFly 12s linear infinite;      font-size: 16px;    }    @keyframes birdFly {      from { transform: translateX(-30px); }      to { transform: translateX(calc(100vw + 30px)); }    }    /* Level card hover */    .level-card:hover {      transform: translateY(-8px);      box-shadow: 0 10px 30px rgba(0,0,0,0.2) !important;    }    /* Blank space styling */    .blank-space {      display: inline-block;      padding: 4px 10px;      margin: 0 4px;      border: 2px solid #999;      border-radius: 4px;      min-width: 80px;      text-align: center;      font-weight: 700;      color: #333;      background-color: #f5f5f5;      cursor: grab;      transition: all 0.2s;      font-family: 'Nunito', sans-serif;    }    .blank-space:active {      cursor: grabbing;    }    /* Choice item styling */    .choice-item {      background: linear-gradient(135deg, #4CAF50, #2E7D32);      color: white;      padding: 12px 18px;      border-radius: 8px;      cursor: move;      font-weight: 700;      user-select: none;      box-shadow: 0 4px 12px rgba(76,175,80,0.3);      transition: all 0.2s;      font-family: 'Nunito', sans-serif;      font-size: 14px;    }    .choice-item:hover {      transform: scale(1.08);      box-shadow: 0 6px 18px rgba(76,175,80,0.5);    }    .choice-item.used {      opacity: 0.4;      pointer-events: none;    }  </style>
+<style>body { box-sizing: border-box; }</style>
+</head>
+<body class="h-full w-full overflow-hidden" style="font-family: 'Nunito', sans-serif;">
+<!-- ======================== PAGE 1: INTRO ======================== -->
+<div id="page1" class="page active flex-col items-center justify-center" style="background: url('https://drive.google.com/thumbnail?id=1qUvP3P86164qyPKD3kBMl5P7Mw52sKIB&amp;sz=w1200') center/cover no-repeat; position: relative;">
+<div style="position: absolute; inset: 0; background: rgba(0,0,0,0.15); z-index: 5;"></div><button class="hamburger-btn" onclick="goTo('page2')" aria-label="Menu informasi" style="z-index: 30;">
+<span></span><span></span><span></span>
+</button>
+<div style="z-index: 10; display: flex; flex-direction: column; align-items: center; gap: 28px; margin-top: 220px;">
+<button class="btn-start" onclick="goTo('page3')">  MULAI </button>
+</div>
+</div><!-- ======================== PAGE 2: INFORMASI UMUM ======================== -->
+<div id="page2" class="page nature-bg flex-col items-center" style="padding-top: 10%;">
+<div class="sun"></div>
+<div class="cloud cloud1"></div>
+<div class="cloud cloud2"></div>
+<div class="grass"></div>
+<div class="butterfly" style="top:40%; left:8%;">       </div>
+<div style="position:absolute; bottom:20px; left:20px; z-index:30;">
+<button class="back-btn" onclick="goTo('page1')" aria-label="Kembali">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline>
+</svg></button>
+</div>
+<div class="wooden-sign" style="z-index:10; margin-bottom: 36px;">
+<h2 style="color: #FFF8E1; font-family: 'Bubblegum Sans', cursive; font-size: 26px; text-shadow: 2px 2px 4px rgba(0,0,0,0.4);"> Informasi Umum</h2>
+</div>
+<div style="display:flex; gap:24px; flex-wrap:wrap; justify-content:center; z-index:10;">
+<div class="popup-card" onclick="goTo('page4')">
+<div style="font-size:56px; margin-bottom:12px;">           </div>
+<div style="font-weight:800; font-size:22px; color:#2E7D32;">      Sumber     </div>
+<div style="font-size:15px; color:#777; margin-top:6px;">      Referensi &amp; aset     </div>
+</div>
+<div class="popup-card" onclick="goTo('page5')">
+<div style="font-size:56px; margin-bottom:12px;">           </div>
+<div style="font-weight:800; font-size:22px; color:#2E7D32;">      Pengembang     </div>
+<div style="font-size:15px; color:#777; margin-top:6px;">      Profil pengembang     </div>
+</div>
+</div>
+</div><!-- ======================== PAGE 3: LOGIN ======================== -->
+<div id="page3" class="page nature-bg flex-col items-center justify-center">
+<div class="sun"></div>
+<div class="cloud cloud1"></div>
+<div class="cloud cloud3"></div>
+<div class="grass"></div>
+<div class="flower" style="bottom:14%; left:20%;">       </div>
+<div class="flower" style="bottom:15%; right:22%; animation-delay:1s;">       </div>
+<div style="position:absolute; top:14px; left:14px; z-index:30;">
+<button class="back-btn" onclick="goTo('page1')" aria-label="Kembali">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline>
+</svg></button>
+</div>
+<div class="chalkboard" style="padding: 32px 28px; max-width: 520px; width: 85%; z-index: 10;">
+<h1 class="chalk-text text-center" style="font-size: 28px; font-weight: 900; line-height: 1.4;">Membuat Teks Narasi Menggunakan Kata Penghubung Antar Kalimat</h1>
+</div>
+<div style="z-index:20; margin-top:32px; background: rgba(255,255,255,0.95); border-radius:24px; padding:32px; width:92%; max-width:380px; box-shadow: 0 12px 48px rgba(0,0,0,0.2);">
+<h3 style="text-align:center; font-weight:800; color:#2E7D32; font-size:20px; margin-bottom:20px;"> Data Peserta</h3>
+<form id="loginForm" onsubmit="handleLogin(event)">
+<label for="nama" style="font-weight:700; font-size:14px; color:#555; display:block; margin-bottom:6px;">Nama Lengkap <span style="color:red;">*</span></label>
+<input type="text" id="nama" placeholder="Masukkan nama lengkap" required style="margin-bottom:18px; padding:12px 16px; border:2px solid #ddd; border-radius:10px; font-family:'Nunito',sans-serif; font-size:15px; outline:none; width:100%;">
+<label for="sekolah" style="font-weight:700; font-size:14px; color:#555; display:block; margin-bottom:6px;">Asal Sekolah <span style="color:red;">*</span></label>
+<input type="text" id="sekolah" placeholder="Masukkan asal sekolah" required style="margin-bottom:22px; padding:12px 16px; border:2px solid #ddd; border-radius:10px; font-family:'Nunito',sans-serif; font-size:15px; outline:none; width:100%;">
+<button type="submit" style="width:100%; padding:12px; background:#4CAF50; color:white; border:none; border-radius:10px; font-weight:700; font-size:16px; cursor:pointer; font-family:'Nunito',sans-serif;"> Simpan</button>
+</form>
+<div id="loginStatus" style="text-align:center; margin-top:12px; font-size:14px; color:#777;"></div>
+<div style="display:flex; justify-content:center; margin-top:20px;">
+<div id="playBtn" class="play-btn disabled" onclick="goToGame()" title="Mulai bermain">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="white"><polygon points="6,3 20,12 6,21" />
+</svg>
+</div>
+</div>
+</div>
+</div><!-- ======================== PAGE 4: SUMBER ======================== -->
+<div id="page4" class="page nature-bg flex-col items-center" style="padding-top:5%; overflow-y:auto;">
+<div class="sun"></div>
+<div class="cloud cloud2"></div>
+<div class="grass"></div>
+<div style="position:absolute; bottom:20px; left:20px; z-index:30;">
+<button class="back-btn" onclick="goTo('page2')" aria-label="Kembali">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline>
+</svg></button>
+</div>
+<div class="wooden-sign" style="z-index:10; margin-bottom:32px;">
+<h2 style="color: #FFF8E1; font-family: 'Bubblegum Sans', cursive; font-size: 32px; text-shadow: 2px 2px 4px rgba(0,0,0,0.4);"> Sumber</h2>
+</div>
+<div class="royal-paper" style="z-index:10; margin-bottom:80px;">
+<p style="font-size:16px; line-height:1.9; color:#4E342E; font-family:'Nunito',sans-serif;">Media pembelajaran ini dibuat untuk tujuan edukasi. Sumber daya aset yang digunakan meliputi :</p>
+<ul style="margin-top:18px; font-size:14px; line-height:2.1; color:#5D4037; list-style:none; padding:0;">
+<li style="margin-bottom:12px;"> <a href="https://buku.kemendikdasmen.go.id/katalog/panduan-guru-bahasa-indonesia-lihat-sekitar-untuk-sd-mi-kelas-iv-edisi-revisi" target="_blank" rel="noopener noreferrer" style="color:#1565C0; text-decoration:underline; word-break:break-all;">https://buku.kemendikdasmen.go.id/.../edisi-revisi</a></li>
+<li style="margin-bottom:12px;"> Canva. 2026. <em>Aset Gambar Digital</em> dari <a href="https://www.canva.com" target="_blank" rel="noopener noreferrer" style="color:#1565C0; text-decoration:underline;">www.canva.com</a></li>
+<li> Chat GPT, 2026. <em>Aset generate dari</em>
+<a href="https://chat.openai.com" target="_blank" rel="noopener noreferrer" style="color:#1565C0; text-decoration:underline;">chat.openai.com</a></li>
+</ul>
+</div>
+</div><!-- ======================== PAGE 5: PENGEMBANG ======================== -->
+<div id="page5" class="page nature-bg flex-col items-center" style="padding-top:8%;">
+<div class="sun"></div>
+<div class="cloud cloud1"></div>
+<div class="grass"></div>
+<div class="butterfly" style="top:30%; right:15%;">       </div>
+<div style="position:absolute; bottom:20px; left:20px; z-index:30;">
+<button class="back-btn" onclick="goTo('page2')" aria-label="Kembali">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline>
+</svg></button>
+</div>
+<div class="wooden-sign" style="z-index:10; margin-bottom:32px;">
+<h2 style="color: #FFF8E1; font-family: 'Bubblegum Sans', cursive; font-size: 32px; text-shadow: 2px 2px 4px rgba(0,0,0,0.4);"> Pengembang Media</h2>
+</div>
+<div class="dev-card" style="z-index:10; display:flex; gap:28px; align-items:center; flex-wrap:wrap; justify-content:center;">
+<div class="dev-photo">
+<img src="https://drive.google.com/thumbnail?id=1Tw6WOB5RD2AhF_HjlbYfhWFShWlrqoPm&amp;sz=w300" alt="Foto Fajar Nurrohmat" loading="lazy" onerror="console.error('Image failed:', this.src); this.style.display='none'; this.parentElement.innerHTML='<div style=&quot;font-size:50px;&quot;></div>';">
+</div>
+<div style="flex:1; min-width:220px;">
+<table style="font-size:15px; line-height:2.4; color:#333;">
+<tbody>
+<tr>
+<td style="font-weight:800; padding-right:14px; white-space:nowrap; vertical-align:top;">Nama</td>
+<td style="padding-right:10px; vertical-align:top;">:</td>
+<td>Fajar Nurrohmat, S.Pd</td>
+</tr>
+<tr>
+<td style="font-weight:800; padding-right:14px; white-space:nowrap; vertical-align:top;">NBM</td>
+<td style="padding-right:10px; vertical-align:top;">:</td>
+<td>1455709</td>
+</tr>
+<tr>
+<td style="font-weight:800; padding-right:14px; white-space:nowrap; vertical-align:top;">Jabatan</td>
+<td style="padding-right:10px; vertical-align:top;">:</td>
+<td>Guru Kelas</td>
+</tr>
+<tr>
+<td style="font-weight:800; padding-right:14px; white-space:nowrap; vertical-align:top;">Instansi</td>
+<td style="padding-right:10px; vertical-align:top;">:</td>
+<td>MI Muhammadiyah Basin Klaten</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div><!-- ======================== PAGE 6: MENU LEVEL ======================== -->
+<div id="page6" class="page flex-col items-center" style="background: url('https://drive.google.com/thumbnail?id=1kl9-XbIarVHhQP5gy9t45k6MENecWMId&amp;sz=w1200') center/cover no-repeat; padding-top: 3%; overflow-y: auto; padding-bottom: 40px; position: relative;">
+<div style="position: absolute; inset: 0; background: rgba(0,0,0,0.08); z-index: 1;"></div>
+<div style="position: absolute; top: 14px; left: 14px; z-index: 30;">
+<button class="back-btn" onclick="goTo('page3')" aria-label="Kembali">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline>
+</svg></button>
+</div>
+<div class="wooden-sign" style="z-index: 10; margin-bottom: 28px;">
+<h2 style="color: #FFF8E1; font-family: 'Bubblegum Sans', cursive; font-size: 32px; text-shadow: 2px 2px 4px rgba(0,0,0,0.4);"> Menu Level</h2>
+</div>
+<div style="z-index: 10; background: rgba(255,255,255,0.95); border-radius: 16px; padding: 14px 24px; margin-bottom: 28px; box-shadow: 0 6px 20px rgba(0,0,0,0.15);">
+<p style="text-align: center; font-weight: 700; color: #2E7D32; font-size: 16px;" id="playerInfoMenu"></p>
+</div>
+<div style="z-index: 10; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; width: 90%; max-width: 460px; margin-bottom: 60px;">
+<!-- Level 1 -->
+<div class="level-card" onclick="goToLevel(1)" data-level="1" style="cursor: pointer; background: linear-gradient(135deg, #FFD700, #FFC700); border: 5px solid #FFB700; border-radius: 14px; padding: 20px; text-align: center; box-shadow: 0 8px 25px rgba(255,215,0,0.35); transition: all 0.2s; position: relative;">
+<div style="font-size: 44px; margin-bottom: 10px;">           </div>
+<h3 style="font-family: 'Bubblegum Sans', cursive; color: #8B6914; font-size: 17px; font-weight: 900; margin-bottom: 3px;">Level 1</h3>
+<p style="font-size: 13px; color: #8B6914; font-weight: 600;">Tujuan Pembelajaran</p>
+<div style="position: absolute; top: 10px; right: 10px; background: #4CAF50; color: white; border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 900;">           </div>
+</div><!-- Level 2 -->
+<div class="level-card" onclick="goToLevel(2)" data-level="2" style="cursor: pointer; background: linear-gradient(135deg, #87CEEB, #6BB5D6); border: 5px solid #5B9EBD; border-radius: 14px; padding: 20px; text-align: center; box-shadow: 0 8px 25px rgba(135,206,235,0.35); transition: all 0.2s; position: relative;">
+<div style="font-size: 44px; margin-bottom: 10px;">           </div>
+<h3 style="font-family: 'Bubblegum Sans', cursive; color: #2E5F7F; font-size: 17px; font-weight: 900; margin-bottom: 3px;">Level 2</h3>
+<p style="font-size: 13px; color: #2E5F7F; font-weight: 600;">Ayo Pahami 1</p>
+<div style="position: absolute; top: 10px; right: 10px; background: #4CAF50; color: white; border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 900;">           </div>
+</div><!-- Level 3 -->
+<div class="level-card" onclick="goToLevel(3)" data-level="3" style="cursor: pointer; background: linear-gradient(135deg, #FFB6C1, #FF69B4); border: 5px solid #FF1493; border-radius: 14px; padding: 20px; text-align: center; box-shadow: 0 8px 25px rgba(255,105,180,0.35); transition: all 0.2s; position: relative;">
+<div style="font-size: 44px; margin-bottom: 10px;">           </div>
+<h3 style="font-family: 'Bubblegum Sans', cursive; color: #8B1538; font-size: 17px; font-weight: 900; margin-bottom: 3px;">Level 3</h3>
+<p style="font-size: 13px; color: #8B1538; font-weight: 600;">Ayo Bermain 1</p>
+<div style="position: absolute; top: 10px; right: 10px; background: #4CAF50; color: white; border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 900;">           </div>
+</div><!-- Level 4 -->
+<div class="level-card" onclick="goToLevel(4)" data-level="4" style="cursor: pointer; background: linear-gradient(135deg, #DDA0DD, #DA70D6); border: 5px solid #BA55D3; border-radius: 14px; padding: 20px; text-align: center; box-shadow: 0 8px 25px rgba(221,160,221,0.35); transition: all 0.2s; position: relative;">
+<div style="font-size: 44px; margin-bottom: 10px;">           </div>
+<h3 style="font-family: 'Bubblegum Sans', cursive; color: #6B3A6B; font-size: 17px; font-weight: 900; margin-bottom: 3px;">Level 4</h3>
+<p style="font-size: 13px; color: #6B3A6B; font-weight: 600;">Ayo Pahami 2</p>
+<div style="position: absolute; top: 10px; right: 10px; background: #4CAF50; color: white; border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 900;">           </div>
+</div><!-- Level 5 -->
+<div class="level-card" onclick="goToLevel(5)" data-level="5" style="cursor: pointer; background: linear-gradient(135deg, #F0E68C, #FFFFE0); border: 5px solid #DAA520; border-radius: 14px; padding: 20px; text-align: center; box-shadow: 0 8px 25px rgba(240,230,140,0.35); transition: all 0.2s; position: relative;">
+<div style="font-size: 44px; margin-bottom: 10px;">           </div>
+<h3 style="font-family: 'Bubblegum Sans', cursive; color: #8B7500; font-size: 17px; font-weight: 900; margin-bottom: 3px;">Level 5</h3>
+<p style="font-size: 13px; color: #8B7500; font-weight: 600;">Ayo Bermain 2</p>
+<div style="position: absolute; top: 10px; right: 10px; background: #4CAF50; color: white; border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 900;">           </div>
+</div><!-- Level 6 -->
+<div class="level-card" onclick="goToLevel(6)" data-level="6" style="cursor: pointer; background: linear-gradient(135deg, #FFB347, #FF8C00); border: 5px solid #FF6347; border-radius: 14px; padding: 20px; text-align: center; box-shadow: 0 8px 25px rgba(255,99,71,0.35); transition: all 0.2s; position: relative;">
+<div style="font-size: 44px; margin-bottom: 10px;">           </div>
+<h3 style="font-family: 'Bubblegum Sans', cursive; color: #8B3A00; font-size: 17px; font-weight: 900; margin-bottom: 3px;">Level 6</h3>
+<p style="font-size: 13px; color: #8B3A00; font-weight: 600;">Game Clear</p>
+<div style="position: absolute; top: 10px; right: 10px; background: #4CAF50; color: white; border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 900;">           </div>
+</div>
+</div>
+</div><!-- ======================== PAGE 7: LEVEL 1 ======================== -->
+<div id="page7" class="page flex-col items-center justify-center" style="background: url('https://drive.google.com/thumbnail?id=1kvNajiglGVLBBq51KF5dktTI9k1w2JJr&amp;sz=w1200') center/cover no-repeat; position: relative;">
+<div style="position: absolute; inset: 0; background: rgba(0,0,0,0.1); z-index: 5;"></div>
+<div style="position: absolute; top: 14px; left: 14px; z-index: 30;"><button class="back-btn" onclick="goTo('page6')" aria-label="Kembali">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline>
+</svg></button>
+</div><button onclick="completeLevel(1); goTo('page6')" style="position: absolute; bottom: 40px; right: 20px; background: #FFEB3B; border: 3px solid #FBC02D; color: #7B1FA2; padding: 12px 24px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; font-family: 'Nunito', sans-serif; box-shadow: 0 5px 18px rgba(255,235,59,0.5); z-index: 20; transition: all 0.2s;">  Selesai Membaca </button>
+</div><!-- ======================== PAGE 8: LEVEL 2 ======================== -->
+<div id="page8" class="page flex-col items-center justify-center" style="background: url('https://drive.google.com/thumbnail?id=1ECywkrUCahwjkC3j65unIRcyDAwxv1fm&amp;sz=w1200') center/cover no-repeat; position: relative;">
+<div style="position: absolute; inset: 0; background: rgba(0,0,0,0.1); z-index: 5;"></div>
+<div style="position: absolute; top: 14px; left: 14px; z-index: 30;"><button class="back-btn" onclick="goTo('page6')" aria-label="Kembali">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline>
+</svg></button>
+</div><button onclick="completeLevel(2); goTo('page6')" style="position: absolute; bottom: 40px; right: 20px; background: #FFEB3B; border: 3px solid #FBC02D; color: #7B1FA2; padding: 12px 24px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; font-family: 'Nunito', sans-serif; box-shadow: 0 5px 18px rgba(255,235,59,0.5); z-index: 20; transition: all 0.2s;">  Selesai Membaca </button>
+</div><!-- ======================== PAGE 10: LEVEL 4 ======================== -->
+<div id="page10" class="page flex-col items-center" style="background: url('https://drive.google.com/thumbnail?id=1yEQ7z8LYflhuWiaD4gQmrqkpShcVoQqE&amp;sz=w1200') center/cover no-repeat; background-attachment: fixed; padding-top: 20px; padding-bottom: 40px; overflow-y: auto; position: relative;">
+<div style="position: absolute; inset: 0; background: rgba(0,0,0,0.08); z-index: 1;"></div>
+<div style="position: absolute; top: 14px; left: 14px; z-index: 30;"><button class="back-btn" onclick="goTo('page6')" aria-label="Kembali">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline>
+</svg></button>
+</div>
+<div style="position: absolute; bottom: 40px; right: 20px; z-index: 30;"><button class="back-btn" onclick="completeLevel(4); goTo('page6')" aria-label="Selesai Membaca" style="background: #FFEB3B; border: 3px solid #FBC02D; width: 70px; height: 70px; display: flex; align-items: center; justify-content: center;">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline>
+</svg></button>
+</div>
+</div><!-- ======================== PAGE 11: LEVEL 5 - MATCHING GAME ======================== -->
+<div id="page11" class="page flex-col items-center" style="background: url('https://drive.google.com/thumbnail?id=1kcJ4ZS9SiVzyzsr0s9ZT6B_2u3pbz4qU&amp;sz=w1200') center/cover no-repeat; padding-top: 20px; padding-bottom: 40px; overflow-y: auto; position: relative;">
+<div style="position: absolute; inset: 0; background: rgba(0,0,0,0.05); z-index: 1;"></div>
+<div style="position: absolute; top: 14px; left: 14px; z-index: 30;"><button class="back-btn" onclick="goTo('page6')" aria-label="Kembali">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline>
+</svg></button>
+</div><!-- Instruksi -->
+<div style="z-index: 10; background: rgba(255,255,255,0.95); border-radius: 14px; padding: 20px 28px; margin-bottom: 20px; max-width: 700px; width: 90%; box-shadow: 0 6px 20px rgba(0,0,0,0.15);">
+<p style="font-family: 'Nunito', sans-serif; font-weight: 700; color: #2E7D32; font-size: 16px; text-align: center;"> Pasangkan kalimat berikut ke dalam topi apakah termasuk struktur atau ciri-ciri!</p>
+</div><!-- Kartu-kartu kalimat -->
+<div id="level5CardsContainer" style="z-index: 10; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; max-width: 900px; width: 90%; margin-bottom: 24px;">
+<!-- Cards akan dirender dengan JavaScript -->
+</div><!-- Dua container target -->
+<div style="z-index: 10; display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; align-items: flex-start; max-width: 900px; width: 90%; margin-bottom: 24px;">
+<!-- Container Ciri-ciri -->
+<div style="flex: 1; min-width: 300px; background: rgba(255,255,255,0.9); border-radius: 14px; padding: 16px; box-shadow: 0 6px 20px rgba(0,0,0,0.15);">
+<div style="position: relative; margin-bottom: 16px; border-radius: 12px; overflow: hidden;">
+<img src="https://drive.google.com/thumbnail?id=1ibHyeeGoFbEpTtVtIMcLyKBYcn57NUJ1&amp;sz=w400" alt="Ciri-ciri" loading="lazy" style="width: 100%; height: 180px; object-fit: cover;" onerror="console.error('Image failed:', this.src); this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #87CEEB, #6BB5D6)'; this.parentElement.innerHTML='<div style=&quot;padding:60px 20px;text-align:center;color:white;font-weight:700;&quot;>Ciri-Ciri</div>';">
+</div>
+<div id="level5CiriContainer" style="min-height: 250px; border: 3px dashed #4CAF50; border-radius: 10px; padding: 12px; background: rgba(76,175,80,0.05); display: flex; flex-direction: column; gap: 8px;">
+<!-- Jawaban akan dipindahkan ke sini -->
+</div>
+</div><!-- Container Struktur -->
+<div style="flex: 1; min-width: 300px; background: rgba(255,255,255,0.9); border-radius: 14px; padding: 16px; box-shadow: 0 6px 20px rgba(0,0,0,0.15);">
+<div style="position: relative; margin-bottom: 16px; border-radius: 12px; overflow: hidden;">
+<img src="https://drive.google.com/thumbnail?id=1wW3zW1UES4_pbmy5yOeKpaSm_5Y28wBg&amp;sz=w400" alt="Struktur" loading="lazy" style="width: 100%; height: 180px; object-fit: cover;" onerror="console.error('Image failed:', this.src); this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #FFB347, #FF8C00)'; this.parentElement.innerHTML='<div style=&quot;padding:60px 20px;text-align:center;color:white;font-weight:700;&quot;>Struktur</div>';">
+</div>
+<div id="level5StrukturContainer" style="min-height: 250px; border: 3px dashed #FF9800; border-radius: 10px; padding: 12px; background: rgba(255,152,0,0.05); display: flex; flex-direction: column; gap: 8px;">
+<!-- Jawaban akan dipindahkan ke sini -->
+</div>
+</div>
+</div><!-- Tombol Kontrol -->
+<div style="z-index: 10; display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap; margin-bottom: 40px;">
+<button id="level5ResetBtn" onclick="resetLevel5()" style="background: #FF9800; color: white; padding: 12px 24px; border: none; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; font-family: 'Nunito', sans-serif; box-shadow: 0 4px 12px rgba(255,152,0,0.35); transition: all 0.2s;"> Reset</button>
+<button id="level5SubmitBtn" onclick="checkLevel5Answers()" style="background: #4CAF50; color: white; padding: 12px 32px; border: none; border-radius: 10px; font-weight: 700; font-size: 16px; cursor: pointer; font-family: 'Nunito', sans-serif; box-shadow: 0 4px 12px rgba(76,175,80,0.35); transition: all 0.2s;"> Cek Jawaban</button>
+</div><!-- Result Modal -->
+<div id="level5ResultModal" style="position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 100; display: none; align-items: center; justify-content: center; backdrop-filter: blur(4px);">
+<div style="background: white; border-radius: 20px; padding: 32px; max-width: 380px; width: 90%; box-shadow: 0 15px 50px rgba(0,0,0,0.3); animation: popIn 0.3s ease-out; text-align: center;">
+<div id="level5ResultIcon" style="font-size: 56px; margin-bottom: 16px;"></div>
+<h2 id="level5ResultTitle" style="font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 24px; color: #2E7D32; margin-bottom: 12px;"></h2>
+<div id="level5ResultDetails" style="font-family: 'Nunito', sans-serif; font-size: 15px; color: #555; margin-bottom: 20px; line-height: 1.8;"></div>
+<div style="display: flex; gap: 12px; justify-content: center;">
+<button onclick="resetLevel5(); document.getElementById('level5ResultModal').style.display = 'none';" style="background: #FF9800; color: white; padding: 10px 20px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-family: 'Nunito', sans-serif;">Coba Lagi</button>
+<button onclick="completeLevel(5); goTo('page6'); document.getElementById('level5ResultModal').style.display = 'none';" style="background: #4CAF50; color: white; padding: 10px 20px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-family: 'Nunito', sans-serif;">Lanjut</button>
+</div>
+</div>
+</div>
+</div><!-- ======================== PAGE 12: LEVEL 6 - KESIMPULAN ======================== -->
+<div id="page12" class="page flex-col items-center justify-center" style="background: linear-gradient(135deg, #4CAF50, #2E7D32); position: relative; overflow-y: auto; padding: 40px 20px;">
+<div style="position: absolute; top: 14px; left: 14px; z-index: 30;"><button class="back-btn" onclick="goTo('page6')" aria-label="Kembali">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline>
+</svg></button>
+</div>
+<div style="z-index: 10; background: rgba(255,255,255,0.95); border-radius: 20px; padding: 32px; max-width: 650px; width: 95%; box-shadow: 0 12px 48px rgba(0,0,0,0.3); margin-bottom: 20px;">
+<div style="text-align: center; margin-bottom: 28px;">
+<div style="font-size: 64px; margin-bottom: 16px;">           </div>
+<h1 style="font-family: 'Bubblegum Sans', cursive; color: #2E7D32; font-size: 32px; font-weight: 900; margin-bottom: 12px;">Selamat!</h1>
+<p style="font-family: 'Nunito', sans-serif; color: #555; font-size: 16px; font-weight: 700;">Kamu telah menyelesaikan semua level!</p>
+</div>
+<div style="font-family: 'Nunito', sans-serif; color: #333; font-size: 15px; line-height: 2; text-align: justify; margin-bottom: 24px;">
+<p style="margin-bottom: 16px;"><strong>Kesimpulan:</strong></p>
+<p style="margin-bottom: 12px;">Teks narasi adalah bentuk cerita yang menceritakan serangkaian peristiwa dalam urutan waktu. Untuk membuat teks narasi yang baik dan mudah dipahami, kita perlu memperhatikan:</p>
+<ul style="margin-left: 20px; margin-bottom: 16px;">
+<li> <strong>Struktur yang jelas:</strong> Orientasi, Komplikasi, Resolusi, dan Reorientasi</li>
+<li> <strong>Ciri-ciri khusus:</strong> Penggunaan kata kerja, kata ganti, keterangan waktu-tempat, dan konjungsi</li>
+<li> <strong>Konjungsi temporal:</strong> Membantu menghubungkan kalimat dan menjaga alur cerita</li>
+</ul>
+<p style="margin-bottom: 12px;"><strong> Motivasi:</strong></p>
+<p>Teruslah berlatih menulis teks narasi! Setiap cerita yang kamu tulis adalah kesempatan untuk mengembangkan kreativitas dan kemampuan berkomunikasi. Ingat, penulis terbaik adalah mereka yang terus belajar dan berlatih. Semangat!</p>
+</div>
+<div style="text-align: center;">
+<a href="#" onclick="goTo('page2'); return false;" style="display: inline-block; background: linear-gradient(135deg, #FF6F00, #FF8F00); color: white; padding: 12px 28px; border-radius: 10px; text-decoration: none; font-weight: 700; font-family: 'Nunito', sans-serif; font-size: 16px; box-shadow: 0 6px 18px rgba(255,111,0,0.4); transition: all 0.2s; cursor: pointer;">  Kembali ke Informasi Umum </a>
+</div>
+</div>
+</div>
+<div id="page9" class="page flex-col items-center" style="background: url('https://drive.google.com/thumbnail?id=1lnFuzx5u3VJKtGr6RkkC_eVJCq-HNZ3V&amp;sz=w1200') center/cover no-repeat; padding-top: 20px; padding-bottom: 40px; overflow-y: auto; position: relative;">
+<div style="position: absolute; inset: 0; background: rgba(0,0,0,0.05); z-index: 1;"></div>
+<div style="position: absolute; top: 14px; left: 14px; z-index: 30;"><button class="back-btn" onclick="goTo('page6')" aria-label="Kembali">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline>
+</svg></button>
+</div><!-- Progress Bar -->
+<div style="z-index: 10; background: rgba(255,255,255,0.95); border-radius: 14px; padding: 12px 20px; margin-bottom: 16px; max-width: 700px; width: 90%; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+<div style="font-family: 'Nunito', sans-serif; font-weight: 700; color: #2E7D32; font-size: 13px; margin-bottom: 8px;">     Kemajuan: <span id="progressText">0/5</span>
+</div>
+<div style="width: 100%; height: 10px; background: #e0e0e0; border-radius: 5px; overflow: hidden;">
+<div id="progressBar" style="height: 100%; background: linear-gradient(90deg, #4CAF50, #2E7D32); width: 0%; transition: width 0.3s;"></div>
+</div>
+</div><!-- Instruksi -->
+<div style="z-index: 10; background: rgba(255,255,255,0.95); border-radius: 14px; padding: 20px 28px; margin-bottom: 20px; max-width: 700px; width: 90%; box-shadow: 0 6px 20px rgba(0,0,0,0.15);">
+<p style="font-family: 'Nunito', sans-serif; font-weight: 700; color: #2E7D32; font-size: 16px; text-align: center;"> Pasangkan konjungsi yang tepat untuk melengkapi bagian rumpang pada teks narasi berikut!</p>
+</div><!-- Bacaan dengan blank space -->
+<div style="z-index: 10; background: rgba(255,255,255,0.92); border-radius: 14px; padding: 28px; max-width: 700px; width: 90%; box-shadow: 0 8px 28px rgba(0,0,0,0.2); margin-bottom: 24px;">
+<div id="storyContainer" style="font-family: 'Nunito', sans-serif; font-size: 15px; line-height: 2; color: #333; text-align: justify;">
+<p>Rendi terbangun dengan perasaan cemas karena hari ini adalah jadwal ujian matematika yang paling ia takuti. Ia sudah belajar hingga larut malam, <span id="blank1" class="blank-space" data-correct="namun" data-index="1">___</span> ia masih merasa ada beberapa rumus yang belum benar-benar ia kuasai. Rendi sempat terpikir untuk menyerah saja, <span id="blank2" class="blank-space" data-correct="oleh karena itu" data-index="2">___</span> ia segera membasuh muka agar pikiran negatifnya hilang dan semangatnya kembali bangkit.</p>
+<p>Di meja makan, Rendi melihat kakaknya sedang asyik menikmati kopi sambil membaca berita, <span id="blank3" class="blank-space" data-correct="sedangkan" data-index="3">___</span> ia sendiri hanya bisa menatap buku catatan dengan tegang. Ia harus memilih ingin sarapan dengan roti <span id="blank4" class="blank-space" data-correct="atau" data-index="4">___</span> nasi goreng yang sudah disiapkan ibunya agar perutnya tidak kosong saat berpikir nanti.</p>
+<p>Setelah menghabiskan sarapannya, Rendi bergegas mengambil tas dan kunci motor. Ia <span id="blank5" class="blank-space" data-correct="kemudian" data-index="5">___</span> memacu kendaraannya menuju sekolah dengan penuh harapan bahwa semua usahanya akan membuahkan hasil yang manis.</p>
+</div>
+</div><!-- Pilihan Kata -->
+<div style="z-index: 10; background: rgba(255,255,255,0.95); border-radius: 14px; padding: 20px 28px; max-width: 700px; width: 90%; box-shadow: 0 8px 28px rgba(0,0,0,0.2); margin-bottom: 24px;">
+<p style="font-family: 'Nunito', sans-serif; font-weight: 700; color: #2E7D32; font-size: 14px; margin-bottom: 14px;"> Pilihan Konjungsi:</p>
+<div id="choicesContainer" style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;"><!-- Choices akan ditambahkan dengan JavaScript -->
+</div>
+</div><!-- Tombol Kontrol -->
+<div style="z-index: 10; display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap; margin-bottom: 40px;">
+<button id="resetBtn" onclick="resetQuiz()" style="background: #FF9800; color: white; padding: 12px 24px; border: none; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; font-family: 'Nunito', sans-serif; box-shadow: 0 4px 12px rgba(255,152,0,0.35); transition: all 0.2s;">  Reset </button>
+<button id="submitBtn" onclick="checkAnswers()" style="background: #4CAF50; color: white; padding: 12px 32px; border: none; border-radius: 10px; font-weight: 700; font-size: 16px; cursor: pointer; font-family: 'Nunito', sans-serif; box-shadow: 0 4px 12px rgba(76,175,80,0.35); transition: all 0.2s;">  Cek Jawaban </button>
+</div><!-- Result Modal -->
+<div id="resultModal" style="position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 100; display: none; align-items: center; justify-content: center; backdrop-filter: blur(4px);">
+<div style="background: white; border-radius: 20px; padding: 32px; max-width: 380px; width: 90%; box-shadow: 0 15px 50px rgba(0,0,0,0.3); animation: popIn 0.3s ease-out; text-align: center;">
+<div id="resultIcon" style="font-size: 56px; margin-bottom: 16px;"></div>
+<h2 id="resultTitle" style="font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 24px; color: #2E7D32; margin-bottom: 12px;"></h2>
+<div id="resultDetails" style="font-family: 'Nunito', sans-serif; font-size: 15px; color: #555; margin-bottom: 20px; line-height: 1.8;"></div>
+<div style="display: flex; gap: 12px; justify-content: center;">
+<button onclick="resetQuiz(); document.getElementById('resultModal').style.display = 'none';" style="background: #FF9800; color: white; padding: 10px 20px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-family: 'Nunito', sans-serif;">Coba Lagi</button>
+<button onclick="completeLevel(3); goTo('page6'); document.getElementById('resultModal').style.display = 'none';" style="background: #4CAF50; color: white; padding: 10px 20px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-family: 'Nunito', sans-serif;">Lanjut</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+let playerName = "";
+let playerSchool = "";
+let loggedIn = false;
+
+const completedLevels = new Set();
+const answers = ["namun", "oleh karena itu", "sedangkan", "atau", "kemudian"];
+const correctAnswers = {
+  blank1: "namun",
+  blank2: "oleh karena itu",
+  blank3: "sedangkan",
+  blank4: "atau",
+  blank5: "kemudian"
+};
+
+let usedAnswers = new Set();
+let quizActive = false;
+let level5State = {};
+let level5Answers = {};
+
+const level5Data = [
+  { text: "Menggunakan Kata Kerja Tindakan: Kata yang menunjukkan aktivitas fisik (contoh: berlari, menulis, melompat).", type: "ciri" },
+  { text: "Menggunakan Kata Ganti Orang: Seperti aku, saya, dia, mereka, atau langsung menyebut nama tokoh.", type: "ciri" },
+  { text: "Keterangan Waktu dan Tempat: Memberikan detail kapan dan di mana peristiwa terjadi.", type: "ciri" },
+  { text: "Kata Penghubung Antar Kalimat (Konjungsi Temporal): Digunakan untuk menjaga urutan waktu agar cerita tetap logis.", type: "ciri" },
+  { text: "Orientasi (Pengenalan): Bagian awal yang mengenalkan tokoh, latar tempat, waktu, dan suasana cerita.", type: "struktur" },
+  { text: "Komplikasi (Masalah): Bagian di mana muncul masalah atau konflik yang dialami oleh tokoh utama.", type: "struktur" },
+  { text: "Resolusi (Penyelesaian): Bagian di mana masalah mulai mereda atau ditemukan jalan keluarnya, baik berakhir bahagia maupun sedih.", type: "struktur" },
+  { text: "Reorientasi (Pesan Moral): Bagian opsional yang berisi perubahan sikap tokoh atau pelajaran yang bisa dipetik dari cerita.", type: "struktur" }
+];
+
+function goTo(pageId) {
+  document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
+  const target = document.getElementById(pageId);
+  if (target) target.classList.add("active");
+}
+
+function handleLogin(e) {
+  e.preventDefault();
+  const nama = document.getElementById("nama")?.value.trim();
+  const sekolah = document.getElementById("sekolah")?.value.trim();
+
+  if (nama && sekolah) {
+    playerName = nama;
+    playerSchool = sekolah;
+    loggedIn = true;
+    const statusEl = document.getElementById("loginStatus");
+    if (statusEl) {
+      statusEl.innerHTML = '<span style="color:#2E7D32;">Data tersimpan! Silakan tekan tombol bermain.</span>';
+    }
+    document.getElementById("playBtn")?.classList.remove("disabled");
+  }
+}
+
+function goToGame() {
+  if (!loggedIn) return;
+  const info = document.getElementById("playerInfoMenu");
+  if (info) info.textContent = `Pemain: ${playerName} - ${playerSchool}`;
+  goTo("page6");
+}
+
+function isLevelUnlocked(levelNumber) {
+  if (levelNumber === 1) return true;
+  return completedLevels.has(levelNumber - 1);
+}
+
+function completeLevel(levelNumber) {
+  completedLevels.add(levelNumber);
+  updateLevelCards();
+}
+
+function updateLevelCards() {
+  document.querySelectorAll(".level-card").forEach((card) => {
+    const level = parseInt(card.dataset.level, 10);
+    if (isLevelUnlocked(level)) {
+      card.style.opacity = "1";
+      card.style.pointerEvents = "auto";
+    } else {
+      card.style.opacity = "0.5";
+      card.style.pointerEvents = "none";
+    }
+  });
+}
+
+function goToLevel(levelNumber) {
+  if (levelNumber === 1) goTo("page7");
+  else if (levelNumber === 2) goTo("page8");
+  else if (levelNumber === 3) {
+    initializeLevel3Quiz();
+    goTo("page9");
+  } else if (levelNumber === 4) goTo("page10");
+  else if (levelNumber === 5) {
+    initializeLevel5Game();
+    goTo("page11");
+  } else if (levelNumber === 6) goTo("page12");
+}
+
+function showErrorMessage(msg) {
+  const errorDiv = document.createElement("div");
+  errorDiv.style.cssText = "position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 24px 32px; border-radius: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.2); z-index: 100; text-align: center; font-family: Nunito, sans-serif; max-width: 300px;";
+  errorDiv.innerHTML = '<p style="font-weight: 700; color: #e53935; margin-bottom: 16px;">' + msg + '</p><button onclick="this.parentElement.remove()" style="background: #4CAF50; color: white; border: none; padding: 10px 24px; border-radius: 8px; cursor: pointer; font-weight: 700; font-family: Nunito, sans-serif;">OK</button>';
+  document.body.appendChild(errorDiv);
+}
+
+function initializeQuiz() {
+  usedAnswers.clear();
+  renderChoices();
+  quizActive = true;
+
+  document.querySelectorAll(".blank-space").forEach((blank) => {
+    blank.textContent = "___";
+    blank.style.backgroundColor = "#f5f5f5";
+    blank.style.borderBottom = "2px solid #999";
+    blank.style.color = "#999";
+    blank.dataset.filled = "false";
+  });
+
+  const modal = document.getElementById("resultModal");
+  if (modal) modal.style.display = "none";
+}
+
+function initializeLevel3Quiz() {
+  initializeQuiz();
+}
+
+function resetQuiz() {
+  initializeQuiz();
+}
+
+function renderChoices() {
+  const container = document.getElementById("choicesContainer");
+  if (!container) return;
+
+  container.innerHTML = "";
+  const shuffledAnswers = [...answers].sort(() => Math.random() - 0.5);
+
+  shuffledAnswers.forEach((answer) => {
+    const choice = document.createElement("div");
+    choice.className = "choice-item";
+    choice.draggable = true;
+    choice.textContent = answer;
+    choice.dataset.word = answer;
+
+    choice.addEventListener("dragstart", (e) => {
+      e.dataTransfer.effectAllowed = "copy";
+      e.dataTransfer.setData("text/plain", answer);
+      choice.style.opacity = "0.7";
+    });
+
+    choice.addEventListener("dragend", () => {
+      choice.style.opacity = "1";
+    });
+
+    container.appendChild(choice);
+  });
+}
+
+function updateChoiceStatus() {
+  document.querySelectorAll(".choice-item").forEach((choice) => {
+    if (usedAnswers.has(choice.dataset.word)) choice.classList.add("used");
+    else choice.classList.remove("used");
+  });
+}
+
+function updateProgressBar() {
+  const filled = document.querySelectorAll('.blank-space[data-filled="true"]').length;
+  const total = document.querySelectorAll(".blank-space").length;
+  const percentage = total ? (filled / total) * 100 : 0;
+
+  const bar = document.getElementById("progressBar");
+  const text = document.getElementById("progressText");
+  if (bar) bar.style.width = percentage + "%";
+  if (text) text.textContent = `${filled}/${total}`;
+}
+
+function checkAnswers() {
+  if (!quizActive) {
+    showErrorMessage("Silakan selesaikan permainan terlebih dahulu.");
+    return;
+  }
+
+  let correct = 0;
+  let allFilled = true;
+
+  document.querySelectorAll(".blank-space").forEach((blank) => {
+    if (blank.textContent === "___") {
+      allFilled = false;
+      blank.style.backgroundColor = "rgba(244,67,54,0.15)";
+      blank.style.borderBottom = "2px solid #e53935";
+    }
+  });
+
+  if (!allFilled) {
+    showErrorMessage("Lengkapi semua bagian yang rumpang terlebih dahulu!");
+    return;
+  }
+
+  quizActive = false;
+
+  document.querySelectorAll(".blank-space").forEach((blank) => {
+    const userAnswer = blank.textContent;
+    const expected = correctAnswers[blank.id];
+
+    if (userAnswer === expected) {
+      correct++;
+      blank.style.borderBottom = "3px solid #4CAF50";
+      blank.style.backgroundColor = "rgba(76,175,80,0.15)";
+      blank.style.color = "#1B5E20";
+    } else {
+      blank.style.borderBottom = "3px solid #e53935";
+      blank.style.backgroundColor = "rgba(229,57,53,0.15)";
+      blank.style.color = "#c62828";
+    }
+  });
+
+  showResultModal(correct);
+}
+
+function showResultModal(correct) {
+  const total = 5;
+  const percentage = (correct / total) * 100;
+  const modal = document.getElementById("resultModal");
+
+  let title = "";
+  let message = "";
+  let icon = "";
+
+  if (percentage === 100) {
+    title = "Sempurna!";
+    message = `Jawaban Anda semua benar! Skor: ${correct}/${total} (${percentage}%)`;
+  } else if (percentage >= 80) {
+    title = "Bagus Sekali!";
+    message = `Jawaban Anda sebagian besar benar. Skor: ${correct}/${total} (${percentage}%)`;
+  } else if (percentage >= 60) {
+    title = "Cukup Baik!";
+    message = `Masih ada yang perlu diperbaiki. Skor: ${correct}/${total} (${percentage}%)`;
+  } else {
+    title = "Perlu Belajar Lebih Lanjut";
+    message = `Silakan pelajari materi kembali. Skor: ${correct}/${total} (${percentage}%)`;
+  }
+
+  const iconEl = document.getElementById("resultIcon");
+  const titleEl = document.getElementById("resultTitle");
+  const detailsEl = document.getElementById("resultDetails");
+
+  if (iconEl) iconEl.textContent = icon;
+  if (titleEl) titleEl.textContent = title;
+  if (detailsEl) detailsEl.textContent = message;
+  if (modal) modal.style.display = "flex";
+}
+
+function initializeLevel5Game() {
+  level5State = {};
+  level5Answers = {};
+
+  const cardsContainer = document.getElementById("level5CardsContainer");
+  const ciriContainer = document.getElementById("level5CiriContainer");
+  const strukturContainer = document.getElementById("level5StrukturContainer");
+  if (!cardsContainer || !ciriContainer || !strukturContainer) return;
+
+  cardsContainer.innerHTML = "";
+  ciriContainer.innerHTML = "";
+  strukturContainer.innerHTML = "";
+
+  const shuffled = [...level5Data].sort(() => Math.random() - 0.5);
+  shuffled.forEach((item, idx) => {
+    const card = document.createElement("div");
+    card.id = `level5-card-${idx}`;
+    card.draggable = true;
+    card.textContent = item.text;
+    card.dataset.type = item.type;
+    card.dataset.index = idx;
+    card.style.cssText = "background: white; border-radius: 10px; padding: 16px; cursor: move; box-shadow: 0 4px 12px rgba(0,0,0,0.1); transition: all 0.2s; border-left: 5px solid " + (item.type === "ciri" ? "#4CAF50" : "#FF9800") + ";";
+
+    card.addEventListener("dragstart", (e) => {
+      e.dataTransfer.effectAllowed = "move";
+      e.dataTransfer.setData("text/plain", idx.toString());
+      card.style.opacity = "0.5";
+    });
+
+    card.addEventListener("dragend", () => {
+      card.style.opacity = "1";
+    });
+
+    cardsContainer.appendChild(card);
+    level5State[idx] = { ...item };
+  });
+
+  setupLevel5DropZones();
+}
+
+function setupLevel5DropZones() {
+  const ciriContainer = document.getElementById("level5CiriContainer");
+  const strukturContainer = document.getElementById("level5StrukturContainer");
+  if (!ciriContainer || !strukturContainer) return;
+
+  [ciriContainer, strukturContainer].forEach((container) => {
+    container.ondragover = (e) => {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = "move";
+    };
+
+    container.ondrop = (e) => {
+      e.preventDefault();
+      const idx = e.dataTransfer.getData("text/plain");
+      const card = document.getElementById(`level5-card-${idx}`);
+      const targetType = container.id === "level5CiriContainer" ? "ciri" : "struktur";
+
+      if (card) {
+        container.appendChild(card);
+        level5Answers[idx] = targetType;
+      }
+    };
+  });
+}
+
+function resetLevel5() {
+  initializeLevel5Game();
+}
+
+function checkLevel5Answers() {
+  let correct = 0;
+
+  Object.keys(level5Answers).forEach((idx) => {
+    const card = document.getElementById(`level5-card-${idx}`);
+    if (!card) return;
+
+    if (level5Answers[idx] === level5State[idx].type) {
+      correct++;
+      card.style.borderLeft = "5px solid #4CAF50";
+      card.style.background = "rgba(76,175,80,0.1)";
+    } else {
+      card.style.borderLeft = "5px solid #e53935";
+      card.style.background = "rgba(229,57,53,0.1)";
+    }
+  });
+
+  const score = correct + 2;
+  showLevel5Result(correct, score);
+}
+
+function showLevel5Result(correct, score) {
+  const total = 8;
+  const percentage = (correct / total) * 100;
+  const modal = document.getElementById("level5ResultModal");
+
+  let title = "";
+  let message = "";
+  let icon = "";
+
+  if (percentage === 100) {
+    title = "Sempurna!";
+    message = `Semua jawaban benar! Skor: ${score}/10`;
+  } else if (percentage >= 75) {
+    title = "Bagus Sekali!";
+    message = `${correct}/8 jawaban benar. Skor: ${score}/10`;
+  } else if (percentage >= 50) {
+    title = "Cukup Baik!";
+    message = `${correct}/8 jawaban benar. Skor: ${score}/10`;
+  } else {
+    title = "Perlu Belajar Lebih Lanjut";
+    message = `${correct}/8 jawaban benar. Skor: ${score}/10`;
+  }
+
+  const iconEl = document.getElementById("level5ResultIcon");
+  const titleEl = document.getElementById("level5ResultTitle");
+  const detailsEl = document.getElementById("level5ResultDetails");
+
+  if (iconEl) iconEl.textContent = icon;
+  if (titleEl) titleEl.textContent = title;
+  if (detailsEl) detailsEl.textContent = message;
+  if (modal) modal.style.display = "flex";
+}
+
+document.addEventListener("dragover", (e) => {
+  e.preventDefault();
+  e.dataTransfer.dropEffect = "copy";
+});
+
+document.addEventListener("drop", (e) => {
+  e.preventDefault();
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".blank-space").forEach((blank) => {
+    blank.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = "copy";
+      blank.style.backgroundColor = "rgba(76,175,80,0.2)";
+      blank.style.borderBottom = "2px solid #4CAF50";
+    });
+
+    blank.addEventListener("dragleave", () => {
+      if (blank.dataset.filled === "false") {
+        blank.style.backgroundColor = "#f5f5f5";
+        blank.style.borderBottom = "2px solid #999";
+      }
+    });
+
+    blank.addEventListener("drop", (e) => {
+      e.preventDefault();
+      const word = e.dataTransfer.getData("text/plain");
+      const previousWord = blank.textContent;
+
+      if (previousWord !== "___") usedAnswers.delete(previousWord);
+      usedAnswers.add(word);
+
+      blank.textContent = word;
+      blank.dataset.filled = "true";
+      blank.style.backgroundColor = "rgba(76,175,80,0.1)";
+      blank.style.borderBottom = "2px solid #4CAF50";
+      blank.style.color = "#2E7D32";
+      blank.style.fontWeight = "700";
+
+      updateChoiceStatus();
+      updateProgressBar();
+    });
+  });
+
+  updateLevelCards();
+  initializeLevel3Quiz();
+});
+</script></body></html>
+
+
+
