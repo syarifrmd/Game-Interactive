@@ -360,6 +360,7 @@ let usedAnswers = new Set();
 let quizActive = false;
 let level5State = {};
 let level5Answers = {};
+let level5SelectedCardId = null;
 
 const level5Data = [
   { text: "Menggunakan Kata Kerja Tindakan: Kata yang menunjukkan aktivitas fisik (contoh: berlari, menulis, melompat).", type: "ciri" },
@@ -595,6 +596,7 @@ function showResultModal(correct) {
 function initializeLevel5Game() {
   level5State = {};
   level5Answers = {};
+  level5SelectedCardId = null;
 
   const cardsContainer = document.getElementById("level5CardsContainer");
   const ciriContainer = document.getElementById("level5CiriContainer");
@@ -617,12 +619,17 @@ function initializeLevel5Game() {
 
     card.addEventListener("dragstart", (e) => {
       e.dataTransfer.effectAllowed = "move";
+      e.dataTransfer.setData("application/x-level5-card", idx.toString());
       e.dataTransfer.setData("text/plain", idx.toString());
       card.style.opacity = "0.5";
     });
 
     card.addEventListener("dragend", () => {
       card.style.opacity = "1";
+    });
+
+    card.addEventListener("click", () => {
+      selectLevel5Card(card.id);
     });
 
     cardsContainer.appendChild(card);
@@ -632,12 +639,49 @@ function initializeLevel5Game() {
   setupLevel5DropZones();
 }
 
+function selectLevel5Card(cardId) {
+  level5SelectedCardId = cardId;
+
+  document.querySelectorAll('[id^="level5-card-"]').forEach((card) => {
+    card.style.outline = "none";
+    card.style.transform = "none";
+  });
+
+  const selectedCard = document.getElementById(cardId);
+  if (selectedCard) {
+    selectedCard.style.outline = "3px solid #2196F3";
+    selectedCard.style.transform = "scale(1.02)";
+  }
+}
+
+function clearLevel5Selection() {
+  level5SelectedCardId = null;
+  document.querySelectorAll('[id^="level5-card-"]').forEach((card) => {
+    card.style.outline = "none";
+    card.style.transform = "none";
+  });
+}
+
+function placeLevel5Card(idx, container) {
+  const card = document.getElementById(`level5-card-${idx}`);
+  if (!card || !container) return;
+
+  container.appendChild(card);
+
+  if (container.id === "level5CiriContainer") level5Answers[idx] = "ciri";
+  else if (container.id === "level5StrukturContainer") level5Answers[idx] = "struktur";
+  else delete level5Answers[idx];
+
+  clearLevel5Selection();
+}
+
 function setupLevel5DropZones() {
+  const cardsContainer = document.getElementById("level5CardsContainer");
   const ciriContainer = document.getElementById("level5CiriContainer");
   const strukturContainer = document.getElementById("level5StrukturContainer");
-  if (!ciriContainer || !strukturContainer) return;
+  if (!cardsContainer || !ciriContainer || !strukturContainer) return;
 
-  [ciriContainer, strukturContainer].forEach((container) => {
+  [cardsContainer, ciriContainer, strukturContainer].forEach((container) => {
     container.ondragover = (e) => {
       e.preventDefault();
       e.dataTransfer.dropEffect = "move";
@@ -645,14 +689,19 @@ function setupLevel5DropZones() {
 
     container.ondrop = (e) => {
       e.preventDefault();
-      const idx = e.dataTransfer.getData("text/plain");
-      const card = document.getElementById(`level5-card-${idx}`);
-      const targetType = container.id === "level5CiriContainer" ? "ciri" : "struktur";
+      const idx = e.dataTransfer.getData("application/x-level5-card") || e.dataTransfer.getData("text/plain");
 
-      if (card) {
-        container.appendChild(card);
-        level5Answers[idx] = targetType;
-      }
+      if (idx === "" || idx === null || Number.isNaN(Number(idx))) return;
+      placeLevel5Card(idx, container);
+    };
+
+    // Fallback untuk device/browser yang kurang stabil drag-drop.
+    container.onclick = (e) => {
+      if (!level5SelectedCardId) return;
+      if (e.target.closest('[id^="level5-card-"]')) return;
+
+      const idx = level5SelectedCardId.replace("level5-card-", "");
+      placeLevel5Card(idx, container);
     };
   });
 }
@@ -662,6 +711,14 @@ function resetLevel5() {
 }
 
 function checkLevel5Answers() {
+  const total = level5Data.length;
+  const answered = Object.keys(level5Answers).length;
+
+  if (answered < total) {
+    showErrorMessage("Pasangkan semua kartu terlebih dahulu sebelum cek jawaban!");
+    return;
+  }
+
   let correct = 0;
 
   Object.keys(level5Answers).forEach((idx) => {
@@ -678,12 +735,11 @@ function checkLevel5Answers() {
     }
   });
 
-  const score = correct + 2;
-  showLevel5Result(correct, score);
+  const score = Math.round((correct / total) * 10);
+  showLevel5Result(correct, score, total);
 }
 
-function showLevel5Result(correct, score) {
-  const total = 8;
+function showLevel5Result(correct, score, total) {
   const percentage = (correct / total) * 100;
   const modal = document.getElementById("level5ResultModal");
 
@@ -692,17 +748,21 @@ function showLevel5Result(correct, score) {
   let icon = "";
 
   if (percentage === 100) {
+    icon = "🏆";
     title = "Sempurna!";
     message = `Semua jawaban benar! Skor: ${score}/10`;
   } else if (percentage >= 75) {
+    icon = "👏";
     title = "Bagus Sekali!";
-    message = `${correct}/8 jawaban benar. Skor: ${score}/10`;
+    message = `${correct}/${total} jawaban benar. Skor: ${score}/10`;
   } else if (percentage >= 50) {
+    icon = "🙂";
     title = "Cukup Baik!";
-    message = `${correct}/8 jawaban benar. Skor: ${score}/10`;
+    message = `${correct}/${total} jawaban benar. Skor: ${score}/10`;
   } else {
+    icon = "📚";
     title = "Perlu Belajar Lebih Lanjut";
-    message = `${correct}/8 jawaban benar. Skor: ${score}/10`;
+    message = `${correct}/${total} jawaban benar. Skor: ${score}/10`;
   }
 
   const iconEl = document.getElementById("level5ResultIcon");
